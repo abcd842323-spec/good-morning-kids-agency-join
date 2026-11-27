@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Agency se Judo — Good Morning Kids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #fff8ec;
+        --cream-deep: #ffefd2;
+        --card: #fffdf8;
+        --saffron: #f59e0b;
+        --saffron-dark: #ea580c;
+        --ink: #3d2c12;
+        --ink-soft: #6b573a;
+        --line: #f0dcb4;
+        --error-bg: #fdecec;
+        --error-ink: #9b2222;
+        --success-bg: #e9f7e4;
+        --success-ink: #2c5f1e;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, -apple-system, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
+
+      /* ---------- Header ---------- */
+      header { padding: 28px 0 6px; text-align: center; }
+      .brand {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: .02em;
+        color: var(--saffron-dark);
+      }
+      .byline { margin: 2px 0 0; font-size: .92rem; font-weight: 700; color: var(--ink-soft); }
+      h1 {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 8vw, 2.9rem);
+        line-height: 1.12;
+        margin: 18px 0 10px;
+      }
+      h1 .accent { color: var(--saffron-dark); }
+
+      /* ---------- Pitch ---------- */
+      .pitch { margin: 14px 0 8px; display: grid; gap: 12px; }
+      .pitch p {
+        margin: 0;
+        background: var(--cream-deep);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+      .pitch p strong { color: var(--saffron-dark); }
+      .pitch p.promise {
+        background: var(--saffron-dark);
+        border-color: var(--saffron-dark);
+        color: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.18rem;
+        text-align: center;
+      }
+      /* ---------- Joining fee ---------- */
+      section.fee {
+        margin-top: 26px;
+        background: var(--saffron-dark);
+        border: 2px solid var(--saffron-dark);
+        border-radius: 18px;
+        padding: 24px 20px 26px;
+        color: #fff;
+        text-align: center;
+        box-shadow: 0 8px 28px rgba(234, 88, 12, .22);
+      }
+      section.fee h2 {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.7rem;
+        margin: 0 0 10px;
+        color: #fff;
+      }
+      .fee-line {
+        margin: 0 0 16px;
+        font-weight: 700;
+        font-size: 1.08rem;
+      }
+      .fee-pay {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .fee-pay .upi-id {
+        display: block;
+        margin-top: 4px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: var(--saffron-dark);
+        letter-spacing: .01em;
+        word-break: break-all;
+      }
+      .fee-note {
+        margin: 14px 0 0;
+        font-size: .95rem;
+        font-weight: 600;
+        color: #ffe9d2;
+      }
+
+      /* ---------- Sections ---------- */
+      section.card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px 20px 26px;
+        margin-top: 26px;
+        box-shadow: 0 6px 24px rgba(234, 88, 12, .07);
+      }
+      h2 {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 1.45rem;
+        margin: 0 0 6px;
+      }
+      .sub { margin: 0 0 18px; color: var(--ink-soft); font-size: .98rem; }
+
+      /* ---------- Form ---------- */
+      .field { margin-bottom: 18px; }
+      label.field-label {
+        display: block;
+        font-weight: 800;
+        font-size: .98rem;
+        margin-bottom: 7px;
+      }
+      label.field-label .optional { font-weight: 600; color: var(--ink-soft); font-size: .88rem; }
+      input[type="text"], input[type="tel"], input[type="url"], input[type="number"], select {
+        width: 100%;
+        min-height: 50px;
+        padding: 12px 14px;
+        font: inherit;
+        font-size: 1rem;
+        color: var(--ink);
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        appearance: none;
+      }
+      select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ea580c' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 40px;
+      }
+      input:focus, select:focus {
+        outline: 3px solid rgba(245, 158, 11, .35);
+        border-color: var(--saffron);
+      }
+      .hint { margin: 6px 0 0; font-size: .86rem; color: var(--ink-soft); }
+
+      .consent {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        cursor: pointer;
+        min-height: 48px;
+      }
+      .consent input[type="checkbox"] {
+        width: 24px; height: 24px;
+        margin: 1px 0 0;
+        flex: 0 0 auto;
+        accent-color: var(--saffron-dark);
+      }
+      .consent span { font-weight: 700; font-size: .97rem; }
+
+      .submit-btn {
+        width: 100%;
+        min-height: 56px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 12px;
+        background: var(--saffron-dark);
+        color: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        cursor: pointer;
+        padding: 12px 16px;
+      }
+      .promise-repeat {
+        margin: 20px 0 0;
+        background: var(--saffron-dark);
+        border-radius: 12px;
+        padding: 14px 16px;
+        color: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.12rem;
+        text-align: center;
+      }
+      .submit-btn:hover { background: #d94e06; }
+      .submit-btn:disabled { opacity: .6; cursor: wait; }
+
+      .msg { display: none; border-radius: 12px; padding: 16px 18px; margin-top: 18px; font-weight: 700; }
+      .msg.show { display: block; }
+      .msg.success { background: var(--success-bg); color: var(--success-ink); border: 1px solid #bfe3b2; font-size: 1.08rem; text-align: center; }
+      .msg.error { background: var(--error-bg); color: var(--error-ink); border: 1px solid #f3c2c2; }
+
+      /* ---------- Facebook section ---------- */
+      .fb-btn {
+        width: 100%;
+        min-height: 52px;
+        border: 2px dashed #b9c6dd;
+        border-radius: 12px;
+        background: #eef1f6;
+        color: #7a879c;
+        font: inherit;
+        font-weight: 800;
+        font-size: 1.02rem;
+        cursor: not-allowed;
+        padding: 12px 16px;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 34px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: .97rem;
+      }
+      footer p { margin: 4px 0; }
+      footer a { color: var(--saffron-dark); font-weight: 800; text-decoration: none; display: inline-block; padding: 6px 2px; min-height: 36px; }
+      footer a:hover { text-decoration: underline; }
+      .foot-brand {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="brand">Good Morning Kids</p>
+        <p class="byline">By Mahesh Kumar</p>
+        <h1>Agency se <span class="accent">Judo</span></h1>
+      </header>
+
+      <div class="pitch">
+        <p class="promise">Join karne ke 11 din me kaam milna shuru ho jayega.</p>
+        <p>Followers hain, lekin earning nahi ho rahi? Hum brand deals dilayenge — tumhari earning shuru hogi, humara sirf chhota sa commission.</p>
+        <p>Koi batane wala nahi hai? Hum hain — step by step batayenge, brand deals dilayenge.</p>
+      </div>
+
+      <section class="fee" aria-labelledby="fee-heading">
+        <h2 id="fee-heading">Joining fee sirf ₹11</h2>
+        <p class="fee-line">₹11 joining fee dekar join karo — fee ke baad hum tumhe brand deals dilana shuru karenge.</p>
+        <p class="fee-pay">UPI se <strong>₹11</strong> is ID par bhejo: <span class="upi-id">8543083014@mbk</span></p>
+        <p class="fee-note">Payment ke baad UPI Transaction ID neeche form me bharna hoga — usi se tumhara payment confirm hoga.</p>
+      </section>
+
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Join karne ke liye form bharo</h2>
+        <p class="sub">Apni details bhar do — hum WhatsApp par sampark karenge aur sab kuch step by step samjhayenge.</p>
+
+        <form id="joinForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="name">Naam</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Apna naam likho" required />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="whatsapp">WhatsApp Number</label>
+            <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="Jaise 98765 43210" required />
+            <p class="hint">Isi number par hum sampark karenge.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="facebookUrl">Facebook Profile/Page ka link</label>
+            <input type="url" id="facebookUrl" name="facebookUrl" inputmode="url" placeholder="https://www.facebook.com/tumhara-page" required />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="instagramHandle">Instagram handle <span class="optional">(optional — hai to bhar do)</span></label>
+            <input type="text" id="instagramHandle" name="instagramHandle" autocomplete="off" placeholder="@tumhara_handle" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="followers">Followers (kitne hain)</label>
+            <input type="number" id="followers" name="followers" inputmode="numeric" min="0" step="1" placeholder="Jaise 1500" required />
+            <p class="hint">Facebook ya Instagram — jahan zyada hain, wahi number likho.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="niche">Niche / Category</label>
+            <select id="niche" name="niche" required>
+              <option value="" disabled selected>Apni category chuno</option>
+              <option value="Kids Rhymes">Kids Rhymes</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Anime/Edits">Anime/Edits</option>
+              <option value="Vlog">Vlog</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Music/Dance">Music/Dance</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="helpWanted">Tumhe kya chahiye</label>
+            <select id="helpWanted" name="helpWanted" required>
+              <option value="" disabled selected>Chuno, humse kya chahiye</option>
+              <option value="Brand deals">Brand deals</option>
+              <option value="Videos/posting help">Videos/posting help</option>
+              <option value="Dono">Dono</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="upiTxnId">UPI Transaction ID (₹11 payment ka)</label>
+            <input type="text" id="upiTxnId" name="upiTxnId" autocomplete="off" placeholder="Payment ke baad mila 12-digit transaction ID" required />
+            <p class="hint">Pehle UPI ID <strong>8543083014@mbk</strong> par ₹11 bhejo, phir yahan transaction ID bhar do.</p>
+          </div>
+
+          <div class="field">
+            <label class="consent" for="consent">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span>Main apni details share karne ke liye sehmat hoon</span>
+            </label>
+          </div>
+
+          <p class="promise-repeat">Join karne ke 11 din me kaam milna shuru ho jayega.</p>
+
+          <button type="submit" class="submit-btn" id="submitBtn">Join Karo</button>
+
+          <div class="msg success" id="successMsg" role="status"></div>
+          <div class="msg error" id="errorMsg" role="alert"></div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="fb-heading">
+        <h2 id="fb-heading">Facebook se juden (jald aa raha hai)</h2>
+        <p class="sub">Facebook Login abhi set up ho raha hai — tab tak upar wala form bharo, wo abhi isi waqt kaam kar raha hai.</p>
+        <button type="button" class="fb-btn" disabled aria-disabled="true">Facebook se Login (jald aa raha hai)</button>
+      </section>
+
+      <footer>
+        <p class="foot-brand">Good Morning Kids — By Mahesh Kumar</p>
+        <p>Koi sawal hai? WhatsApp karo: <a href="https://wa.me/918543083014">+91 85430 83014</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/goodmorningkidsrhymes">@goodmorningkidsrhymes</a></p>
+      </footer>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+      var firebaseConfig = {
+        apiKey: "AIzaSyBwPT-AfPvxH3AbEJ8IMPDVFwieZfvv-yg",
+        authDomain: "good-morning-kids-17b08.firebaseapp.com",
+        projectId: "good-morning-kids-17b08",
+        storageBucket: "good-morning-kids-17b08.firebasestorage.app",
+        messagingSenderId: "805083378699",
+        appId: "1:805083378699:web:a904d43f2cd2933aedc30e"
+      };
+
+      var db = null;
+      var authReady = Promise.resolve();
+      try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        // Anonymous sign-in on load; the submit handler waits for this
+        // so the Firestore write goes out signed in.
+        authReady = firebase.auth().signInAnonymously().catch(function (err) {
+          console.error("Anonymous sign-in failed:", err);
+        });
+      } catch (err) {
+        console.error("Firebase init failed:", err);
+      }
+
+      var form = document.getElementById("joinForm");
+      var submitBtn = document.getElementById("submitBtn");
+      var successMsg = document.getElementById("successMsg");
+      var errorMsg = document.getElementById("errorMsg");
+
+      function showError(text) {
+        errorMsg.textContent = text;
+        errorMsg.classList.add("show");
+        successMsg.classList.remove("show");
+      }
+      function hideMessages() {
+        errorMsg.classList.remove("show");
+        successMsg.classList.remove("show");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hideMessages();
+
+        var name = document.getElementById("name").value.trim();
+        var whatsapp = document.getElementById("whatsapp").value.trim();
+        var facebookUrl = document.getElementById("facebookUrl").value.trim();
+        var instagramHandle = document.getElementById("instagramHandle").value.trim();
+        var followersRaw = document.getElementById("followers").value.trim();
+        var niche = document.getElementById("niche").value;
+        var helpWanted = document.getElementById("helpWanted").value;
+        var upiTxnId = document.getElementById("upiTxnId").value.trim();
+        var consent = document.getElementById("consent").checked;
+
+        if (!name || !whatsapp || !facebookUrl || followersRaw === "" || !niche || !helpWanted || !upiTxnId) {
+          showError("Ek minute — saare zaroori khane bhar do, phir Join Karo dabao.");
+          return;
+        }
+        var followers = parseInt(followersRaw, 10);
+        if (isNaN(followers) || followers < 0) {
+          showError("Followers wale khane me sahi number likho.");
+          return;
+        }
+        if (!consent) {
+          showError("Aage badhne ke liye sehmati wala box tick karo.");
+          return;
+        }
+
+        if (!db) {
+          showError("Maaf karo, abhi connection nahi ban paya. Net check karke page dobara kholo aur phir Join Karo dabao — tumhari details form me hi rahengi.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Bhej raha hai…";
+
+        authReady
+          .then(function () {
+            return db.collection("agencyApplications").add({
+              name: name,
+              whatsapp: whatsapp,
+              facebookUrl: facebookUrl,
+              instagramHandle: instagramHandle,
+              followers: followers,
+              niche: niche,
+              helpWanted: helpWanted,
+              upiTxnId: upiTxnId,
+              status: "new",
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          })
+          .then(function () {
+            // Success is shown ONLY after Firestore confirms the write.
+            successMsg.textContent = "Dhanyavaad! Hum jald sampark karenge.";
+            successMsg.classList.add("show");
+            errorMsg.classList.remove("show");
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Join Karo";
+            successMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+          })
+          .catch(function (err) {
+            console.error("Save failed:", err);
+            showError("Maaf karo, abhi details save nahi ho payi. Apni details form me hi hain — net check karke dobara Join Karo dabao.");
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Join Karo";
+          });
+      });
+    </script>
+  </body>
+</html>
